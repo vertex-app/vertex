@@ -820,6 +820,7 @@ const _getTorrentsLusthive = async function (rssUrl) {
 };
 
 const _getTorrentsWrapper = {
+  'www.yemapt.org': require('./yemapt').rss,
   'filelist.io': _getTorrentsFileList,
   'blutopia.cc': _getTorrentsUnit3D2,
   'jptv.club': _getTorrentsUnit3D,

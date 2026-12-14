@@ -288,7 +288,8 @@ class Rss {
       }
       if (this.scrapeFree) {
         try {
-          if (!await util.scrapeFree(torrent.link, this.cookie)) {
+          const free = torrent.yemaFree ?? await util.scrapeFree(torrent.link, this.cookie);
+          if (!free) {
             const isScraped = await redis.get(`vertex:scrape:free:${torrent.hash}`);
             if (this.sleepTime && (moment().unix() - +this.sleepTime) < torrent.pubTime && !isScraped) {
               logger.info(this.alias, '已设置等待时间', this.sleepTime, ', ', torrent.name, '发布时间为', moment(torrent.pubTime * 1000).format('YYYY-MM-DD HH:mm:ss'), ', 跳过');

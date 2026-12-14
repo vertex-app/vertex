@@ -134,11 +134,12 @@
           <a-checkbox v-model:checked="site.adult">搜索 R18 分区</a-checkbox>
         </a-form-item>
         <a-form-item
-          label="Cookie"
+          :label="site.name === 'YemaPT' ? 'API Auth Key' : 'Cookie'"
           name="cookie"
-          extra="Cookie, M-Team 为 api key"
+          :extra="site.name === 'YemaPT' ? '个人中心 → 安全设置，直接填写密钥，无需 Bearer 前缀' : 'Cookie, M-Team 为 api key'"
           :rules="[{ required: true, message: '${label}不可为空! ' }]">
-          <a-input size="small" v-model:value="site.cookie"/>
+          <a-input-password v-if="site.name === 'YemaPT'" size="small" v-model:value="site.cookie"/>
+          <a-input v-else size="small" v-model:value="site.cookie"/>
         </a-form-item>
         <a-form-item
           :wrapperCol="isMobile() ? { span:24 } : { span: 21, offset: 3 }">
@@ -250,7 +251,7 @@ export default {
       }
     },
     goto (record) {
-      window.open(`/proxy/site/${record.name}/`);
+      window.open(record.name === 'YemaPT' ? 'https://www.yemapt.org/' : `/proxy/site/${record.name}/`);
     },
     async modifySite () {
       try {
