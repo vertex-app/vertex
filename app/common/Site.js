@@ -44,7 +44,7 @@ class Site {
       upload: record.upload,
       download: record.download,
       seedingSize: record.seeding_size,
-      seeding: +record.seeding_num,
+      seeding: this.site === 'YemaPT' ? null : +record.seeding_num,
       updateTime: record.update_time,
       leeching: 0
     };
@@ -98,9 +98,11 @@ class Site {
       url: url,
       method: 'GET',
       encoding: null,
-      headers: {
-        cookie: this.cookie
-      }
+      headers: this.site === 'YemaPT'
+        ? {}
+        : {
+          cookie: this.cookie
+        }
     });
     const buffer = Buffer.from(res.body, 'utf-8');
     const torrent = bencode.decode(buffer);
@@ -127,7 +129,7 @@ class Site {
       const info = await this.getInfo();
       info.updateTime = moment().startOf('hour').unix();
       logger.debug(this.site, '站点数据成功抓取,', '数据如下:\n', info);
-      await util.runRecord('insert into sites (site, uid, username, upload, download, bonus, seeding_size, seeding_num, level, update_time) values (?, ? , ?, ?, ?, ?, ?, ?, ?, ?)', [this.site, info.uid || 0, info.username, info.upload, info.download, info.bonus || 0, info.seedingSize || 0, info.seeding, info.level || '', info.updateTime]);
+      await util.runRecord('insert into sites (site, uid, username, upload, download, bonus, seeding_size, seeding_num, level, update_time) values (?, ? , ?, ?, ?, ?, ?, ?, ?, ?)', [this.site, info.uid || 0, info.username, info.upload, info.download, info.bonus || 0, info.seedingSize === null ? null : (info.seedingSize || 0), info.seeding, info.level || '', info.updateTime]);
       this.info = info;
       this.retryCount = 0;
     } catch (e) {

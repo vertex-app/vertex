@@ -92,7 +92,7 @@ const siteProxy = function (req, res, next) {
   const siteList = util.listSite();
   const siteId = req.params.site;
   const site = siteList.filter(item => item.name === siteId)[0];
-  if (!site || !global.runningSite[siteId] || !global.runningSite[siteId].siteUrl) {
+  if (!site || siteId === 'YemaPT' || !global.runningSite[siteId] || !global.runningSite[siteId].siteUrl) {
     res.status(404);
     res.setHeader('Content-Type', 'text/html; charset=utf-8;');
     res.end('暂不支持 ' + siteId + ' 代理登录, 请直接使用站点网址打开。');

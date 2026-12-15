@@ -572,7 +572,7 @@ exports.syncCookieCloud = async (cc) => {
   for (const s of sites) {
     // 判断站点是否启用
     const __site = _sites.filter(item => item.name === s)[0];
-    if (!__site || !global.runningSite[s]) {
+    if (!__site || !global.runningSite[s] || s === 'YemaPT') {
       continue;
     }
     // 拿到 host
